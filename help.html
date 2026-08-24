@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bend Relief — Help</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1c1f23; --muted: #5c646d; --line: #dfe3e8;
+    --accent: #0a6ed1; --panel: #f5f7f9; --warn-bg: #fff8e6; --warn-line: #e8c95a;
+    --yellow: #ffd800;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e2124; --fg: #e6e8ea; --muted: #9aa3ab; --line: #343a40;
+      --accent: #5aa9f0; --panel: #26292d; --warn-bg: #2e2a1c; --warn-line: #7a6a2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+  header { border-bottom: 2px solid var(--line); padding-bottom: 20px; margin-bottom: 8px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .lede { color: var(--muted); font-size: 17px; margin: 0; }
+  h2 {
+    font-size: 21px; margin: 44px 0 12px; padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  h3 { font-size: 16px; margin: 26px 0 6px; }
+  p, li { margin: 10px 0; }
+  code {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 5px; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: .9em;
+  }
+  figure { margin: 20px 0; }
+  figure img {
+    max-width: 100%; height: auto; display: block;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel); font-weight: 600; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .note {
+    background: var(--warn-bg); border-left: 3px solid var(--warn-line);
+    padding: 12px 16px; margin: 20px 0; border-radius: 0 4px 4px 0;
+  }
+  .note p:first-child { margin-top: 0; } .note p:last-child { margin-bottom: 0; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 38px; margin: 14px 0; }
+  .steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px;
+    width: 25px; height: 25px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 700; text-align: center; line-height: 25px;
+  }
+  .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 22px; margin: 24px 0 0; }
+  .toc ul { margin: 6px 0; padding-left: 20px; } .toc li { margin: 4px 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Bend Relief</h1>
+  <p class="lede">Finds the bends of a folded sheet metal part and cuts the
+  reliefs that keep material from bulging at the ends of the bend lines.</p>
+</header>
+
+<div class="toc">
+  <strong>On this page</strong>
+  <ul>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#dialog">The dialog, field by field</a></li>
+    <li><a href="#sizing">How width and depth are measured</a></li>
+    <li><a href="#shape">Rectangular or arc</a></li>
+    <li><a href="#preview">The yellow preview</a></li>
+    <li><a href="#profiles">Profiles</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#limits">Limitations</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ul>
+</div>
+
+<h2 id="start">Getting started</h2>
+
+<p>Your part must be a native sheet metal body, and it stays <strong>folded</strong>.
+There is nothing to flatten first, and no face or edge to pick one at a time.</p>
+
+<div class="note">
+  <p>This page also ships with the add-in: click the <strong>Help</strong>
+  button at the bottom of the command dialog to open it inside Fusion, with no
+  internet connection needed.</p>
+</div>
+
+<figure>
+  <img src="img/toolbar.png" alt="The Bend Relief button in the Sheet Metal tab, Modify panel">
+  <figcaption>The command sits in <strong>Sheet Metal &rsaquo; Modify &rsaquo; Bend Relief</strong>.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>Open your folded sheet metal part and run <strong>Sheet Metal &rsaquo; Modify &rsaquo; Bend Relief</strong>.</li>
+  <li>Select the sheet body. The add-in reads the sheet metal rule and lists every bend it found, all checked.</li>
+  <li>Pick a profile, or type a shape, width and depth by hand.</li>
+  <li>Check the yellow preview on the part. Uncheck any bend you would rather leave alone.</li>
+  <li>Click <strong>OK</strong>. The reliefs are cut at both ends of every checked bend.</li>
+  <li>Export the DXF of the flat pattern as usual.</li>
+</ol>
+
+<h2 id="dialog">The dialog, field by field</h2>
+
+<figure>
+  <img src="img/dialog.png" alt="The Bend Relief dialog next to a U-shaped part">
+  <figcaption>Two bends found on a U-shaped part, four ends to relieve. The
+  yellow preview is visible at each corner of the part.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Field</th><th>What it does</th></tr>
+  <tr>
+    <td>Sheet body</td>
+    <td>The folded sheet metal body to work on. It must be a native sheet
+    metal body, the kind Fusion can flatten.</td>
+  </tr>
+  <tr>
+    <td>Sheet</td>
+    <td>The sheet metal rule in use, with the thickness and K factor read from
+    it. Both come from the rule of the component, and the K factor is what
+    makes the width come out right on the flat pattern.</td>
+  </tr>
+  <tr>
+    <td>Profile</td>
+    <td>A saved set of settings. Profiles matching the thickness of the
+    current sheet are listed first. Choose <em>Manual entry</em> to type your
+    own values; editing any dimension switches to it on its own.</td>
+  </tr>
+  <tr>
+    <td>Shape</td>
+    <td><strong>Rectangular</strong> or <strong>Arc</strong>, see below.</td>
+  </tr>
+  <tr>
+    <td>Width</td>
+    <td>Measured across the bend, as a developed length, centred on the bend
+    line.</td>
+  </tr>
+  <tr>
+    <td>Depth</td>
+    <td>Measured along the bend line, from the side face of the sheet into the
+    part.</td>
+  </tr>
+  <tr>
+    <td>Save profile</td>
+    <td>Stores the current shape, width and depth under a name, together with
+    the thickness of the sheet.</td>
+  </tr>
+  <tr>
+    <td>Bends</td>
+    <td>One row per bend, with its angle, length and inner radius. Uncheck a
+    bend to leave it alone.</td>
+  </tr>
+</table>
+
+<p>Hovering over any field in Fusion shows the same explanation in a
+tooltip.</p>
+
+<h2 id="sizing">How width and depth are measured</h2>
+
+<p>The two dimensions run along different directions, which is worth getting
+straight before you type numbers.</p>
+
+<figure>
+<svg viewBox="0 0 620 260" role="img" aria-label="Diagram of width and depth on a bend">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="currentColor"/>
+    </marker>
+    <marker id="arS" markerWidth="9" markerHeight="9" refX="1" refY="3" orient="auto">
+      <path d="M8,0 L0,3 L8,6 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g color="var(--muted)">
+    <!-- sheet outline -->
+    <rect x="90" y="60" width="440" height="140" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    <!-- bend line -->
+    <line x1="90" y1="130" x2="530" y2="130" stroke="var(--accent)" stroke-width="2" stroke-dasharray="9 6"/>
+    <text x="540" y="134" font-size="13" fill="var(--accent)">bend line</text>
+    <!-- side face -->
+    <line x1="90" y1="45" x2="90" y2="215" stroke="currentColor" stroke-width="3"/>
+    <text x="46" y="40" font-size="13" fill="currentColor">side face</text>
+    <!-- the relief itself -->
+    <rect x="90" y="106" width="96" height="48" fill="var(--yellow)" stroke="#8a7400" stroke-width="1.5"/>
+    <!-- depth arrow -->
+    <line x1="90" y1="86" x2="186" y2="86" stroke="currentColor" stroke-width="1.5"
+          marker-start="url(#arS)" marker-end="url(#ar)"/>
+    <text x="112" y="80" font-size="13" fill="currentColor">depth</text>
+    <!-- width arrow; label sits ABOVE it, clear of the dashed bend line -->
+    <line x1="212" y1="106" x2="212" y2="154" stroke="currentColor" stroke-width="1.5"
+          marker-start="url(#arS)" marker-end="url(#ar)"/>
+    <text x="212" y="100" font-size="13" fill="currentColor" text-anchor="middle">width</text>
+    <text x="300" y="180" font-size="13" fill="currentColor">flat pattern, seen from above</text>
+  </g>
+</svg>
+<figcaption><strong>Width</strong> runs across the bend and is centred on the
+bend line. <strong>Depth</strong> runs along the bend line, starting at the
+side face of the sheet.</figcaption>
+</figure>
+
+<p>Width is a <strong>developed</strong> length: it is the width you will
+measure on the flat pattern, not an angle wrapped around the bend. The add-in
+converts it through the neutral fibre, at radius <code>inner radius + K &times;
+thickness</code>, using the K factor of your sheet metal rule. Change the rule
+and the cut adapts on its own.</p>
+
+<p>If half the width is larger than the developed length of the bend itself,
+the relief runs onto the flat flanges on either side, and its outline
+continues as straight tangent segments. That is normal and stays exact.</p>
+
+<h2 id="shape">Rectangular or arc</h2>
+
+<p><strong>Rectangular</strong> leaves a square bottom. <strong>Arc</strong>
+rounds it into an obround end, which eases the stress riser at the bottom of
+the cut.</p>
+
+<p>The arc radius is not a value you set. It adapts, capped by three things at
+once: half the width, the gap between the walls of the cut, and the depth. A
+wide shallow relief therefore gets a smaller fillet rather than no fillet at
+all.</p>
+
+<div class="note">
+  <p>If Fusion refuses every candidate radius, the bottom stays square and the
+  relief still does its job. The preview will then show a rounding the part
+  does not have &mdash; the only case where preview and result differ.</p>
+</div>
+
+<h2 id="preview">The yellow preview</h2>
+
+<figure>
+  <img src="img/preview-arc.png" alt="Close-up of a yellow relief preview with the arc shape">
+  <figcaption>The preview in yellow, here with the <strong>Arc</strong> shape,
+  showing the exact volume of material that will be removed.</figcaption>
+</figure>
+
+<p>Everything you change &mdash; dimensions, shape, profile, check boxes &mdash;
+redraws the preview at once. It shows the real position and the real size, and
+it is what lets you spot a relief you did not want before anything is cut.</p>
+
+<p>The preview draws nothing into your model: no sketch, no feature, nothing in
+the timeline. Unchecking a bend removes its two reliefs from the view
+immediately.</p>
+
+<p>The line under the bend list tells you how many reliefs are being previewed,
+so you can confirm at a glance that the count matches what you expect.</p>
+
+<h2 id="profiles">Profiles</h2>
+
+<p>A profile stores a shape, a width and a depth, together with the sheet
+thickness it was made for. When you select a body, profiles matching that
+thickness are offered first.</p>
+
+<p>To create one, set your values, tick <strong>Save profile</strong>, give it
+a name, and confirm the command. Leave the name empty and it is named after the
+thickness.</p>
+
+<p>The add-in ships with no profiles: relief dimensions depend on your tooling,
+your material and your shop, so the list starts empty and you build it from
+your own values. Profiles are stored in <code>profiles.json</code>, in a
+<code>BendRelief</code> folder inside your home directory &mdash; outside the
+add-in folder, so they survive updates and reinstalls.</p>
+
+<h2 id="how">How it works</h2>
+
+<p>A bend is recognised by its <strong>pair of coaxial cylindrical faces</strong>
+whose radii differ by exactly one thickness. That signature is specific enough
+to leave holes, corner fillets and counterbores alone.</p>
+
+<p>The cut is then made straight through the folded part, along the bend axis.
+Around a bend the sheet has a constant section along that axis, so a cut made
+that way unrolls in the flat pattern into exactly a width &times; depth
+rectangle centred on the bend line. The folded model and the flat pattern are
+both correct, which is why the DXF needs no cleanup.</p>
+
+<figure>
+  <img src="img/result.png" alt="The finished part with reliefs cut at the ends of both bends">
+  <figcaption>The finished part. The reliefs sit at the ends of the bend lines,
+  centred on them.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/flat-pattern.png" alt="The flat pattern of the same part">
+  <figcaption>The same part flattened. The reliefs appear as clean notches on
+  the edges, ready to export.</figcaption>
+</figure>
+
+<h2 id="limits">Limitations</h2>
+
+<ul>
+  <li>The part must be a <strong>native sheet metal body</strong>. A plain
+  solid exposes neither a rule nor identifiable bends.</li>
+  <li>A bend end that does not open onto a <strong>flat side face</strong>
+  &mdash; because there is a chamfer or an outline fillet there &mdash; is
+  reported and skipped.</li>
+  <li>If your sheet metal rule already produces a relief of its own at the
+  bend ends, you may end up with two. Check the rule before running the
+  command.</li>
+</ul>
+
+<h2 id="trouble">Troubleshooting</h2>
+
+<h3>&ldquo;This body is not a native sheet metal body&rdquo;</h3>
+<p>Convert the part to sheet metal first. Only those bodies carry a rule and
+bends the add-in can identify.</p>
+
+<h3>&ldquo;Thickness unreadable&rdquo;</h3>
+<p>The component has no active sheet metal rule. Set one, and the thickness and
+K factor follow.</p>
+
+<h3>&ldquo;No bend found&rdquo;</h3>
+<p>The body has no pair of coaxial cylindrical faces one thickness apart. That
+usually means the part is already flat, or the bends were modelled as plain
+solid geometry rather than sheet metal bends.</p>
+
+<h3>&ldquo;No side face found at one end&rdquo;</h3>
+<p>That end of the bend line does not reach a flat edge of the sheet: something
+&mdash; a chamfer, a fillet, another feature &mdash; sits in the way. The other
+ends are still processed.</p>
+
+<h3>The reliefs are not where I expected</h3>
+<p>Check the sheet metal rule: the K factor sets how the width maps onto the
+bend. The yellow preview always shows exactly what will be cut, so if it looks
+right, the result will be too.</p>
+
+<footer>
+  <p>Bend Relief 1.0 &mdash; <a href="index.html">back to the overview</a>.</p>
+  <p>A question, a problem, or an idea? Write to
+  <a href="mailto:valedit@outlook.fr">valedit@outlook.fr</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
