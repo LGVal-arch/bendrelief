@@ -3,181 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bend Relief — sheet metal bend reliefs for Fusion 360</title>
-<meta name="description" content="A Fusion 360 add-in that finds the bends of a folded sheet metal part and cuts the bend reliefs that prevent bulging at the ends of the bend lines.">
+<title>Valentin C. — Fusion 360 add-ins for sheet metal</title>
+<meta name="description" content="Valentin C., metalworker in France, publishes Fusion 360 add-ins for sheet metal. Bend Relief cuts bend reliefs on folded sheet metal parts.">
 <style>
   :root {
-    --bg: #ffffff; --fg: #1c1f23; --muted: #5c646d; --line: #dfe3e8;
-    --accent: #0a6ed1; --panel: #f5f7f9; --yellow: #ffd800;
+    --bg: #ffffff; --fg: #1a1c1e; --muted: #5f6469; --line: #e2e5e8;
+    --brand: #ff410f; --panel: #f6f7f8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1e2124; --fg: #e6e8ea; --muted: #9aa3ab; --line: #343a40;
-      --accent: #5aa9f0; --panel: #26292d;
+      --bg: #1a1c1e; --fg: #e8eaec; --muted: #9aa1a8; --line: #313539;
+      --brand: #ff5c2e; --panel: #232629;
     }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 16px/1.7 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-  a { color: var(--accent); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--brand); }
 
-  header.hero { padding: 64px 0 40px; text-align: center; }
-  .badge {
-    display: inline-block; background: var(--yellow); color: #1c1f23;
-    font-size: 12px; font-weight: 700; letter-spacing: .08em;
-    text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
+  header {
+    display: flex; align-items: center; gap: 22px;
+    padding: 56px 0 34px;
   }
-  h1 { font-size: 44px; margin: 18px 0 10px; letter-spacing: -.02em; }
-  .tagline { font-size: 20px; color: var(--muted); margin: 0 auto; max-width: 620px; }
-  .cta { margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 12px 24px; border-radius: 6px;
-    text-decoration: none; font-weight: 600; font-size: 15px;
+  header img {
+    width: 84px; height: 84px; border-radius: 12px; flex: none; display: block;
   }
-  .btn-main { background: var(--accent); color: #fff; }
-  .btn-alt { border: 1px solid var(--line); color: var(--fg); }
+  h1 { font-size: 32px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .role { color: var(--muted); margin: 0; font-size: 17px; }
 
-  figure { margin: 36px 0; }
-  figure img {
-    max-width: 100%; height: auto; display: block; margin: 0 auto;
-    border: 1px solid var(--line); border-radius: 8px;
+  h2 {
+    font-size: 14px; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--muted); margin: 46px 0 14px;
+    padding-top: 24px; border-top: 1px solid var(--line);
   }
-  figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+  p { margin: 14px 0; }
 
-  h2 { font-size: 26px; margin: 56px 0 14px; padding-top: 26px; border-top: 1px solid var(--line); }
-  h3 { font-size: 17px; margin: 0 0 6px; }
-  p { margin: 12px 0; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; margin: 26px 0; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  ol.steps { padding-left: 22px; } ol.steps li { margin: 10px 0; }
-  code {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
-    padding: 1px 5px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em;
+  .product {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden;
   }
+  .product img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--line); }
+  .product .body { padding: 20px 22px 22px; }
+  .product h3 { margin: 0 0 6px; font-size: 20px; }
+  .product p { margin: 0; color: var(--muted); font-size: 15px; }
+  .product .more { display: inline-block; margin-top: 14px; color: var(--brand); font-weight: 600; font-size: 15px; }
+
   footer {
-    margin-top: 64px; padding: 26px 0 60px; border-top: 1px solid var(--line);
-    color: var(--muted); font-size: 15px; text-align: center;
+    margin-top: 54px; padding: 22px 0 64px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 15px;
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
-  <span class="badge">Fusion 360 add-in</span>
-  <h1>Bend Relief</h1>
-  <p class="tagline">Finds the bends of a folded sheet metal part and cuts the
-  reliefs that keep material from bulging at the ends of the bend lines.</p>
-  <div class="cta">
-    <a class="btn btn-main" href="help.html">Read the documentation</a>
-    <a class="btn btn-alt" href="mailto:valedit@outlook.fr">Contact</a>
+<header>
+  <img src="img/logo.png" alt="Valedit logo">
+  <div>
+    <h1>Valentin C.</h1>
+    <p class="role">Metalworker in France. I build Fusion 360 add-ins for sheet metal.</p>
   </div>
 </header>
 
-<figure>
-  <img src="img/dialog.png" alt="The Bend Relief dialog beside a folded sheet metal part, with the reliefs previewed in yellow">
-  <figcaption>Select the body, check the bends, confirm. The reliefs are
-  previewed in yellow before anything is cut.</figcaption>
-</figure>
+<h2>About</h2>
 
-<h2>What it does</h2>
+<p>I work as a metalworker in a small company in France. Fusion 360 is
+something I use at home rather than at the bench — mostly for 3D printing —
+and writing small tools for sheet metal is what I do for fun.</p>
 
-<p>Bend reliefs are the small cutouts at the ends of a bend line that stop the
-material from bulging when the part is folded. Adding them by hand means
-flattening the part, sketching each notch in the right place, cutting, and
-folding back — for every end of every bend.</p>
+<p>Bend Relief came out of that. Adding bend reliefs by hand means flattening
+the part, sketching each notch in the right place, cutting, and folding back
+again, for every end of every bend. It seemed worth automating, so I had a go,
+and the add-in ended up built around the way the job is actually done rather
+than around what was easiest to write.</p>
 
-<p>Bend Relief does the whole thing on the <strong>folded</strong> part. Both
-the folded model and the flat pattern come out correct, so the DXF export needs
-no cleanup afterwards.</p>
+<p>Anything I publish gets tried on my own parts first.</p>
 
-<div class="grid">
-  <div class="card">
-    <h3>Nothing to unfold</h3>
-    <p>The part stays folded from start to finish. No unfold, no refold, no
-    faces or edges to pick one at a time.</p>
+<h2>Add-ins</h2>
+
+<a class="product" href="help.html">
+  <img src="img/dialog.png" alt="The Bend Relief dialog beside a folded sheet metal part, reliefs previewed in yellow">
+  <div class="body">
+    <h3>Bend Relief</h3>
+    <p>Finds the bends of a folded sheet metal part and cuts the reliefs that
+    keep material from bulging at the ends of the bend lines. The folded model
+    and the flat pattern both come out correct, so the DXF needs no cleanup.</p>
+    <span class="more">Read the documentation &rsaquo;</span>
   </div>
-  <div class="card">
-    <h3>Bends found for you</h3>
-    <p>Every bend is detected automatically, with its angle, length and inner
-    radius. Uncheck the ones you want left alone.</p>
-  </div>
-  <div class="card">
-    <h3>Previewed in yellow</h3>
-    <p>The exact volume to be removed is shown on the part, and follows every
-    change you make, before anything is cut.</p>
-  </div>
-  <div class="card">
-    <h3>Reads your sheet metal rule</h3>
-    <p>Thickness and K factor come from the rule, so the width you type is the
-    width you measure on the flat pattern.</p>
-  </div>
-  <div class="card">
-    <h3>Square or rounded</h3>
-    <p>A square bottom, or an obround end that eases the stress riser. The
-    radius adapts to the width and depth.</p>
-  </div>
-  <div class="card">
-    <h3>Your own profiles</h3>
-    <p>Save the settings that suit your tooling and material, and get them
-    offered first on sheets of that thickness.</p>
-  </div>
-</div>
+</a>
 
-<figure>
-  <img src="img/preview-arc.png" alt="Close-up of a relief previewed in yellow, with the rounded arc shape">
-  <figcaption>The preview, here with the rounded <em>Arc</em> shape.</figcaption>
-</figure>
+<h2>Contact</h2>
 
-<h2>How it works</h2>
-
-<p>A bend is recognised by its pair of coaxial cylindrical faces one thickness
-apart — a signature specific enough to leave holes, corner fillets and
-counterbores alone.</p>
-
-<p>The cut is then made straight through the folded part, along the bend axis.
-Around a bend the sheet has a constant section along that axis, so a cut made
-that way unrolls in the flat pattern into exactly a width × depth rectangle
-centred on the bend line.</p>
-
-<figure>
-  <img src="img/result.png" alt="A finished part with reliefs cut at the ends of both bend lines">
-  <figcaption>The finished part, with the reliefs at the ends of the bend
-  lines.</figcaption>
-</figure>
-
-<h2>Getting it</h2>
-
-<ol class="steps">
-  <li>Install from the Autodesk App Store, or copy the <code>BendRelief</code>
-  folder into Fusion's add-ins folder by hand.</li>
-  <li>Start it from <strong>Utilities &rsaquo; Scripts and Add-Ins &rsaquo;
-  Add-Ins</strong>. It runs on startup from then on.</li>
-  <li>The command appears under <strong>Sheet Metal &rsaquo; Modify &rsaquo;
-  Bend Relief</strong>.</li>
-</ol>
-
-<p>Full instructions, along with what each field does and what to do when
-something goes wrong, are in the <a href="help.html">documentation</a>. The
-same page ships with the add-in and opens inside Fusion, so it works offline.</p>
-
-<h2>Support</h2>
-
-<p>A question, a bug, or an idea for an improvement? Write to
-<a href="mailto:valedit@outlook.fr">valedit@outlook.fr</a>. Tell me your Fusion
-version and, if you can, what the sheet metal rule of the part looks like — it
-makes most issues obvious straight away.</p>
+<p>A question, a bug, or an idea? Write to
+<a href="mailto:valedit@outlook.fr">valedit@outlook.fr</a>. For anything that
+looks like a bug, your Fusion version and the sheet metal rule of the part
+usually make the problem obvious straight away.</p>
 
 <footer>
-  <p>Bend Relief — a Fusion 360 sheet metal add-in by Valentin Clénet.<br>
-  <a href="help.html">Documentation</a> &middot;
-  <a href="mailto:valedit@outlook.fr">valedit@outlook.fr</a></p>
+  <p>Valentin C. &middot; <a href="mailto:valedit@outlook.fr">valedit@outlook.fr</a></p>
 </footer>
 
 </div>
